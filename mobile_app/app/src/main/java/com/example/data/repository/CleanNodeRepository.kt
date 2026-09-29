@@ -520,6 +520,7 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
 
         // Upload photo proof to Firebase Storage & sync to Firebase
         try {
+            var dutyToSync = updatedDuty
             if (photoUri.startsWith("file:")) {
                 val file = java.io.File(java.net.URI.create(photoUri))
                 if (file.exists()) {
@@ -528,12 +529,23 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
                     if (uploadResult.isSuccess) {
                         val downloadUrl = uploadResult.getOrNull()
                         if (!downloadUrl.isNullOrBlank()) {
-                            dao.updateDuty(updatedDuty.copy(proofPhotoUri = downloadUrl))
+                            dutyToSync = updatedDuty.copy(proofPhotoUri = downloadUrl)
+                            dao.updateDuty(dutyToSync)
                         }
                     }
                 }
+            } else if (photoUri.startsWith("content:")) {
+                val uri = Uri.parse(photoUri)
+                val uploadResult = com.example.firebase.FirebaseStorageHelper.uploadProofOfCleaning(dutyId, uri)
+                if (uploadResult.isSuccess) {
+                    val downloadUrl = uploadResult.getOrNull()
+                    if (!downloadUrl.isNullOrBlank()) {
+                        dutyToSync = updatedDuty.copy(proofPhotoUri = downloadUrl)
+                        dao.updateDuty(dutyToSync)
+                    }
+                }
             }
-            com.example.firebase.FirebaseSyncService.syncCleaningDuty(updatedDuty)
+            com.example.firebase.FirebaseSyncService.syncCleaningDuty(dutyToSync)
             if (facility != null) {
                 com.example.firebase.FirebaseSyncService.syncFacilityToCloud(facility)
             }
@@ -557,10 +569,21 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
         // Upload photo to Firebase Storage if a local file/content URI was provided
         if (photoUri != null && (photoUri.startsWith("file:") || photoUri.startsWith("content:"))) {
             try {
-                val uri = Uri.parse(photoUri)
-                val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhoto(reportId, uri)
-                if (uploadResult.isSuccess) {
-                    finalPhotoUrl = uploadResult.getOrNull()
+                if (photoUri.startsWith("file:")) {
+                    val file = java.io.File(java.net.URI.create(photoUri))
+                    if (file.exists()) {
+                        val bytes = file.readBytes()
+                        val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhotoBytes(reportId, bytes)
+                        if (uploadResult.isSuccess) {
+                            finalPhotoUrl = uploadResult.getOrNull() ?: finalPhotoUrl
+                        }
+                    }
+                } else {
+                    val uri = Uri.parse(photoUri)
+                    val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhoto(reportId, uri)
+                    if (uploadResult.isSuccess) {
+                        finalPhotoUrl = uploadResult.getOrNull() ?: finalPhotoUrl
+                    }
                 }
             } catch (_: Exception) {
                 // Keep local photoUri as fallback

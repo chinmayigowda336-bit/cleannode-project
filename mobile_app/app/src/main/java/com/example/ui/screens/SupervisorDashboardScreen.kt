@@ -208,7 +208,10 @@ fun SupervisorDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                Row(
+                                    modifier = Modifier.weight(1f),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     Box(
                                         modifier = Modifier
                                             .size(34.dp)
@@ -226,27 +229,30 @@ fun SupervisorDashboardScreen(
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = "${reports.size} reports logged • $pendingCount pending review",
+                                            text = "${reports.size} reports logged • $pendingCount pending",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
                                     color = if (criticalCount > 0) DangerRed.copy(alpha = 0.12f) else CleanGreen.copy(alpha = 0.12f)
                                 ) {
                                     Text(
                                         text = if (criticalCount > 0) "$criticalCount Critical" else "All Normal",
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (criticalCount > 0) DangerRed else CleanGreen
+                                        color = if (criticalCount > 0) DangerRed else CleanGreen,
+                                        maxLines = 1,
+                                        softWrap = false
                                     )
                                 }
                             }
 
-                            // Unified Interactive KPI Filter Pill Bar
+                            // Unified Interactive KPI Filter Pill Bar (Horizontal Arrangement)
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -276,21 +282,17 @@ fun SupervisorDashboardScreen(
                                         color = if (isSelected) activeColor else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                         border = if (!isSelected) BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)) else null
                                     ) {
-                                        Column(
-                                            modifier = Modifier.padding(vertical = 6.dp),
-                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        Box(
+                                            modifier = Modifier.padding(vertical = 8.dp, horizontal = 2.dp),
+                                            contentAlignment = Alignment.Center
                                         ) {
                                             Text(
-                                                text = "$count",
-                                                fontSize = 14.sp,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = label,
+                                                text = "$label ($count)",
                                                 fontSize = 10.sp,
-                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                                color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                                color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                softWrap = false
                                             )
                                         }
                                     }
