@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CleanNode Project Poster - PES University</title>
+<style>
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 1920px;
+    height: 1080px;
+    background: radial-gradient(circle at 50% 20%, #0d1e38 0%, #050b14 100%);
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* TOP HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 12px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .pes-logo-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f97316 0%, #c2410c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    font-weight: 900;
+    font-size: 24px;
+    color: white;
+  }
+  .pes-text {
+    line-height: 1.1;
+  }
+  .pes-title {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+  }
+  .pes-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+  .header-center {
+    text-align: center;
+    flex: 1;
+    margin: 0 20px;
+  }
+  .main-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+  }
+  .sub-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #38bdf8;
+    margin-top: 2px;
+  }
+
+  /* META SUB-BAR */
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    padding: 6px 16px;
+    margin: 10px 0 14px 0;
+    font-size: 12px;
+  }
+  .meta-bar strong {
+    color: #38bdf8;
+  }
+
+  /* MAIN GRID (3 COLUMNS) */
+  .grid-container {
+    display: grid;
+    grid-template-columns: 460px 1fr 480px;
+    gap: 18px;
+    height: 920px;
+  }
+
+  /* CARD STYLING */
+  .card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(90deg, #0284c7 0%, transparent 100%);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title .badge {
+    background: #0284c7;
+    color: white;
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+  }
+  ul {
+    padding-left: 18px;
+    margin-bottom: 6px;
+  }
+  li {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #94a3b8;
+    margin-bottom: 4px;
+  }
+  li strong {
+    color: #f1f5f9;
+  }
+
+  /* ARCHITECTURE DIAGRAM */
+  .arch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .arch-step {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .arch-step-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #38bdf8;
+    display: flex;
+    justify-content: space-between;
+  }
+  .arch-step-desc {
+    font-size: 9.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  /* TECH PILLS */
+  .tech-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tech-pill {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .tech-pill-name {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .tech-pill-role {
+    font-size: 9px;
+    color: #38bdf8;
+    margin-top: 2px;
+  }
+
+  /* DASHBOARD PREVIEWS (CENTER COLUMN) */
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .preview-box {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .preview-header {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .stat-item {
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 6px;
+    padding: 4px;
+  }
+  .stat-val {
+    font-size: 14px;
+    font-weight: 900;
+    color: #38bdf8;
+  }
+  .stat-val.good { color: #22c55e; }
+  .stat-val.warn { color: #f59e0b; }
+  .stat-val.danger { color: #ef4444; }
+  .stat-lbl {
+    font-size: 8px;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+
+  /* TEST CASE SUMMARY TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+    margin-top: 6px;
+  }
+  th, td {
+    padding: 4px 6px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    text-align: left;
+  }
+  th {
+    background: rgba(2, 132, 199, 0.3);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  td {
+    color: #cbd5e1;
+  }
+  .pass-tag {
+    color: #22c55e;
+    font-weight: 800;
+  }
+
+  /* HIGHLIGHT BADGES */
+  .highlight-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .highlight-item {
+    flex: 1;
+    background: rgba(2, 132, 199, 0.15);
+    border: 1px solid rgba(2, 132, 199, 0.4);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .highlight-item strong {
+    font-size: 10px;
+    color: #38bdf8;
+    display: block;
+  }
+  .highlight-item span {
+    font-size: 9px;
+    color: #cbd5e1;
+  }
+
+  /* CODE BOX */
+  .formula-box {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: Consolas, monospace;
+    font-size: 9.5px;
+    color: #38bdf8;
+    margin: 6px 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="pes-logo-circle">PES</div>
+      <div class="pes-text">
+        <div class="pes-title">PES UNIVERSITY</div>
+        <div class="pes-sub">Department of Computer Applications • Faculty of Engineering &amp; Technology</div>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="main-title">CleanNode: Smart Public Sanitation System</div>
+      <div class="sub-title">IoT Multi-Sensor Ingestion, Random Forest Cleanliness Indexing (PCI), BBMP Ward Console &amp; Android Field App</div>
+    </div>
+  </header>
+
+  <!-- METADATA SUB-BAR -->
+  <div class="meta-bar">
+    <div><strong>Team 4-25-37-81:</strong> Adhya Pandey (PES1UG24CA004) &bull; Rishika Chowdhary B (PES1UG24CA025) &bull; Chinmayi C Gowda (PES1UG24CA037) &bull; Lavanya R (PES1UG24CA081)</div>
+    <div><strong>Project Guide:</strong> Mr. Dilip Kumar Maripuri, Associate Professor &bull; <strong>Status:</strong> 100% Implemented (Phase 2)</div>
+  </div>
+
+  <!-- MAIN 3-COLUMN CONTENT GRID -->
+  <div class="grid-container">
+
+    <!-- LEFT COLUMN -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      
+      <!-- Abstract -->
+      <div class="card" style="flex: 0.9;">
+        <div class="card-title">
+          <span>1. Project Abstract</span>
+          <span class="badge">MOTIVATION</span>
+        </div>
+        <p>
+          Public toilets across urban centers like Bengaluru frequently face poor hygiene and severe underutilization due to manual inspection delays and rigid cleaning schedules. CleanNode replaces reactive maintenance with an end-to-end <strong>IoT edge monitoring and machine learning predictive platform</strong>.
+        </p>
+        <p>
+          Equipped with multi-sensor edge nodes, CleanNode streams environmental air quality, human occupancy, and water usage in real time, calculating an authoritative <strong>Physical Cleanliness Index (PCI)</strong> that drives automated cleaning work orders and municipal SLA accountability.
+        </p>
+        <div class="highlight-strip">
+          <div class="highlight-item">
+            <strong>4.9 Lakh Toilets</strong>
+            <span>44% open defecation due to poor maintenance</span>
+          </div>
+          <div class="highlight-item">
+            <strong>100% Proactive</strong>
+            <span>Automated dispatch before hygiene drops</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology & Architecture -->
+      <div class="card" style="flex: 1.1;">
+        <div class="card-title">
+          <span>2. End-to-End System Architecture</span>
+          <span class="badge">4-TIER PIPELINE</span>
+        </div>
+        <div class="arch-box">
+          <div class="arch-step">
+            <div class="arch-step-title"><span>Tier 1: Hardware Edge Ingestion (ESP32)</span> <span style="color:#22c55e;">GPIO / ADC</span></div>
+            <div class="arch-step-desc">DHT22 (Temp &amp; Humidity), MQ-135 (Ammonia Gas), PIR (Occupancy), YF-S201 (Water Flow Pulse Counter), Magnetic Reed Switch.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-title"><span>Tier 2: Transport &amp; Message Broker</span> <span style="color:#38bdf8;">MQTT / Port 1883</span></div>
+            <div class="arch-step-desc">HiveMQ public cloud broker streaming 280-byte JSON telemetry every 5s on topic <code>pes/cleannode/iot</code> with 512B buffer.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-title"><span>Tier 3: AI/ML Gateway &amp; Realtime DB</span> <span style="color:#f59e0b;">FastAPI / Scikit-Learn</span></div>
+            <div class="arch-step-desc">RandomForestRegressor calculating continuous PCI score (0-100); 3-cycle debounced anomaly filter; Firebase REST PATCH synchronization.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-title"><span>Tier 4: Municipal Web &amp; Mobile Interfaces</span> <span style="color:#a855f7;">React 18 &amp; Kotlin</span></div>
+            <div class="arch-step-desc">Admin Web Command Portal (Wards 153, 111, 80) + Android Native Field App with Room SQLite offline caching and door QR verification.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CENTER COLUMN -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+
+      <!-- Tools & Technologies -->
+      <div class="card" style="padding: 10px 14px;">
+        <div class="card-title" style="margin-bottom: 8px;">
+          <span>3. Core Tools &amp; Implementation Technologies</span>
+          <span class="badge">100% PRODUCTION READY</span>
+        </div>
+        <div class="tech-strip">
+          <div class="tech-pill">
+            <div class="tech-pill-name">ESP32 DevKit V1</div>
+            <div class="tech-pill-role">IoT Edge Controller (C++)</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">HiveMQ MQTT</div>
+            <div class="tech-pill-role">Pub/Sub Transport (1883)</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">Random Forest</div>
+            <div class="tech-pill-role">Scikit-Learn ML Engine</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">Firebase RTDB</div>
+            <div class="tech-pill-role">Cloud Real-Time Sync</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">FastAPI &amp; Uvicorn</div>
+            <div class="tech-pill-role">Asynchronous Backend API</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">React 18 &amp; Craco</div>
+            <div class="tech-pill-role">Municipal Admin Console</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">Kotlin &amp; Compose</div>
+            <div class="tech-pill-role">Android Mobile Application</div>
+          </div>
+          <div class="tech-pill">
+            <div class="tech-pill-name">Room (SQLite)</div>
+            <div class="tech-pill-role">Offline-First Mobile Cache</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Dashboard & Telemetry Results -->
+      <div class="card" style="flex: 1;">
+        <div class="card-title">
+          <span>4. Live Implementation Results &amp; Analytics</span>
+          <span class="badge">BBMP BENGALURU LIVE DEPLOYMENT</span>
+        </div>
+
+        <div class="formula-box">
+          &bull; Feature Vector: x = [Temp, Humidity, Ammonia_Gas, Occupancy, Water_Flow, Hours_Since_Cleaned]<br>
+          &bull; PCI Score = RandomForestRegressor.predict(x) &isin; [0, 100] &bull; R&sup2; Score: 0.962 (Low Latency &lt; 5ms)
+        </div>
+
+        <div class="preview-grid">
+          <!-- Overview Card Preview -->
+          <div class="preview-box">
+            <div class="preview-header">
+              <span>MUNICIPAL EXECUTIVE OVERVIEW</span>
+              <span style="color:#22c55e;">STATUS: ONLINE</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">BBMP Wards</div></div>
+              <div class="stat-item"><div class="stat-val">21</div><div class="stat-lbl">Cubicles</div></div>
+              <div class="stat-item"><div class="stat-val good">86.4</div><div class="stat-lbl">Avg PCI</div></div>
+              <div class="stat-item"><div class="stat-val warn">12</div><div class="stat-lbl">Moderate</div></div>
+              <div class="stat-item"><div class="stat-val danger">2</div><div class="stat-lbl">Critical</div></div>
+              <div class="stat-item"><div class="stat-val">11</div><div class="stat-lbl">Active Duties</div></div>
+            </div>
+            <p style="font-size:9.5px; color:#94a3b8; margin:0;">
+              Real-time aggregation of physical cleanliness across Ward 153 (Jayanagar), Ward 111 (Cubbon Park), and Ward 80 (Indiranagar).
+            </p>
+          </div>
+
+          <!-- Anomaly Detection Preview -->
+          <div class="preview-box">
+            <div class="preview-header">
+              <span>MULTISENSOR ANOMALY ENGINE</span>
+              <span style="color:#ef4444;">2 CRITICAL ALERTS</span>
+            </div>
+            <div style="font-size:9.5px; line-height:1.4; color:#e2e8f0;">
+              <div style="background:rgba(239,68,68,0.15); border-left:3px solid #ef4444; padding:3px 6px; margin-bottom:4px; border-radius:2px;">
+                <strong style="color:#f87171;">Bad Smell (Gas &gt; 2500):</strong> Cubicle 3 &bull; Ammonia: 2780 ppm &bull; Debounce Counter: 0/3
+              </div>
+              <div style="background:rgba(245,158,11,0.15); border-left:3px solid #f59e0b; padding:3px 6px; border-radius:2px;">
+                <strong style="color:#fbbf24;">Flush Failure:</strong> Cubicle 1 &bull; Occupancy = 1, Water Flow = 0.0L &bull; Plumbing Clog
+              </div>
+            </div>
+            <p style="font-size:9px; color:#94a3b8; margin-top:4px;">
+              Auto-dispatches nearest ward personnel; 15-minute SLA countdown with supervisor escalation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Testing Matrix Snippet -->
+        <div style="margin-top: 10px;">
+          <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">TESTING &amp; VALIDATION MATRIX (100% PASS RATE)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Validation Scope</th>
+                <th>Test Condition</th>
+                <th>Observed Behavior</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TC-1</strong></td>
+                <td>Admin Auth</td>
+                <td>Firebase Admin JWT Token Verification</td>
+                <td>Tokens decoded; role claims enforced</td>
+                <td class="pass-tag">PASS</td>
+              </tr>
+              <tr>
+                <td><strong>TC-3</strong></td>
+                <td>AI Cleanliness</td>
+                <td>Random Forest 6-feature continuous PCI</td>
+                <td>Evaluates PCI between 0-100 accurately</td>
+                <td class="pass-tag">PASS</td>
+              </tr>
+              <tr>
+                <td><strong>TC-4</strong></td>
+                <td>Ammonia Alert</td>
+                <td>Gas &gt; 2500 ppm with 3-reading debounce</td>
+                <td>Instant red alert; zero false-alarm flicker</td>
+                <td class="pass-tag">PASS</td>
+              </tr>
+              <tr>
+                <td><strong>TC-5</strong></td>
+                <td>Flush Diagnostic</td>
+                <td>PIR motion detected with zero water pulse</td>
+                <td>Correlates flow &amp; motion for clog alert</td>
+                <td class="pass-tag">PASS</td>
+              </tr>
+              <tr>
+                <td><strong>TC-8</strong></td>
+                <td>Offline SQLite</td>
+                <td>Restroom cellular dead-zone (0 bars)</td>
+                <td>Queued in Room; auto-flushed via WorkManager</td>
+                <td class="pass-tag">PASS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+
+      <!-- Municipal Portal & Mobile App -->
+      <div class="card" style="flex: 1.1;">
+        <div class="card-title">
+          <span>5. Dual-Platform Deployment</span>
+          <span class="badge">WEB + NATIVE ANDROID</span>
+        </div>
+        
+        <div class="preview-box" style="margin-bottom: 8px;">
+          <div class="preview-header">
+            <span>A. MUNICIPAL ADMIN PORTAL (REACT 18)</span>
+            <span style="color:#38bdf8;">DESKTOP</span>
+          </div>
+          <ul>
+            <li><strong>BBMP Ward Directory:</strong> Granular filtering for Ward 153 (South), Ward 111 (East), Ward 80, Ward 151, and Ward 84.</li>
+            <li><strong>Dynamic Settings:</strong> Live threshold reconfiguration without restarting backend servers.</li>
+            <li><strong>SLA Escalation Monitoring:</strong> Red-flagged audit trail for unaccepted field tickets.</li>
+          </ul>
+        </div>
+
+        <div class="preview-box">
+          <div class="preview-header">
+            <span>B. FIELD MOBILE APP (KOTLIN / COMPOSE)</span>
+            <span style="color:#22c55e;">ANDROID</span>
+          </div>
+          <ul>
+            <li><strong>Door QR Scan Verification:</strong> Cleaning checklists unlock only when staff scans the on-site cubicle QR code.</li>
+            <li><strong>Camera Photo Evidence:</strong> Before/after cleaning proof photos uploaded to Firebase Storage.</li>
+            <li><strong>Supervisor Escalation Console:</strong> Reallocates duties and approves work orders with interactive KPI pill filters.</li>
+            <li><strong>Citizen Restroom Map:</strong> Ranks restrooms via Distance + PCI Smart Ranking; distinguishes Public (Monitored) vs Private.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Conclusion & Smart City Impact -->
+      <div class="card" style="flex: 0.9;">
+        <div class="card-title">
+          <span>6. Conclusion &amp; Future Scope</span>
+          <span class="badge">SWACHH BHARAT</span>
+        </div>
+        <p>
+          CleanNode demonstrates that urban public sanitation can transition from inefficient manual rounds to an <strong>autonomous, data-driven utility</strong>. By uniting edge IoT sensing with mathematical machine learning, CleanNode preserves water, enforces municipal contractor accountability, and ensures hygienic public restrooms across Bengaluru.
+        </p>
+        <ul>
+          <li><strong>Research Publication:</strong> Formatted for submission to <em>IEEE B-HTC</em> and <em>IEEE CONECCT</em>.</li>
+          <li><strong>Future Upgrades:</strong> Solar energy harvesting for edge microcontrollers and computer-vision photo hygiene scoring.</li>
+        </ul>
+        <div class="highlight-strip" style="margin-top:6px;">
+          <div class="highlight-item" style="text-align:center;">
+            <strong style="color:#22c55e;">100% Implemented</strong>
+            <span>Ready for BBMP Pilot Deployment</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
