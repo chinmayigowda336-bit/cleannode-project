@@ -26,9 +26,11 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -369,6 +371,33 @@ fun StaffFacilityCard(
                 }
             }
 
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Address in Words Banner (Before Navigation Bar)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Default.LocationOn,
+                    contentDescription = "Address",
+                    tint = TealPrimary,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "📍 Address: ${facility.address}, ${facility.zone}",
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
             Spacer(modifier = Modifier.height(10.dp))
 
             // Action Buttons
@@ -493,6 +522,33 @@ fun StaffDutyCard(
             // Direct Unified Google Maps Navigation Button
             if (facility != null) {
                 Spacer(modifier = Modifier.height(8.dp))
+
+                // Address in Words Banner (Before Navigation Bar)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.LocationOn,
+                        contentDescription = "Address",
+                        tint = TealPrimary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "📍 Address: ${facility.address}, ${facility.zone}",
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = { onNavigate(facility) },
                     modifier = Modifier.fillMaxWidth(),
@@ -508,8 +564,15 @@ fun StaffDutyCard(
 
             if (duty.status == DutyStatus.DISPATCHED) {
                 Spacer(modifier = Modifier.height(8.dp))
+                val displayReason = duty.triggerReason
+                    .replace("(SRS v2.0)", "")
+                    .replace("SRS v2.0", "")
+                    .replace("SRS V2.O", "")
+                    .replace("SRS v2.O", "")
+                    .replace("  ", " ")
+                    .trim()
                 Text(
-                    text = "Reason: ${duty.triggerReason}",
+                    text = "Reason: $displayReason",
                     style = MaterialTheme.typography.bodySmall,
                     color = DangerRed
                 )

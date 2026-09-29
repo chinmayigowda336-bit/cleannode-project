@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.AssignmentTurnedIn
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.HourglassBottom
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Person
@@ -878,33 +879,28 @@ fun SupervisorDashboardScreen(
                                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                             ) {
                                 Column(modifier = Modifier.padding(14.dp)) {
-                                    // Top Row: Facility name on left, Stage 1 / Stage 2 badge on right
+                                    // Top: Facility Name
+                                    Text(
+                                        text = fac.name,
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+
+                                    Spacer(modifier = Modifier.height(6.dp))
+
+                                    // Stage Badge + Cleanliness Tag Row (Arranged cleanly under toilet name, never squeezed)
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.Top
+                                        verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                                            Text(
-                                                text = fac.name,
-                                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            Text(
-                                                text = "${fac.zone} • ${fac.address}",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1
-                                            )
-                                        }
-
-                                        // RIGHT SIDE: Prominent Stage Display Badge
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(8.dp))
                                                 .background(stageBgColor)
-                                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                                .padding(horizontal = 10.dp, vertical = 5.dp)
                                         ) {
                                             val fullBadgeText = if (stageBadgeText.startsWith("Stage")) "$stageBadgeText: $stageSubText" else stageSubText
                                             Text(
@@ -915,6 +911,12 @@ fun SupervisorDashboardScreen(
                                                 softWrap = false
                                             )
                                         }
+
+                                        Text(
+                                            text = "${fac.zone} • Score: ${fac.pciScore}/100",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
                                     }
 
                                     Spacer(modifier = Modifier.height(10.dp))
@@ -962,7 +964,34 @@ fun SupervisorDashboardScreen(
                                         }
                                     }
 
-                                    Spacer(modifier = Modifier.height(12.dp))
+                                    Spacer(modifier = Modifier.height(10.dp))
+
+                                    // Address in Words Banner (Before Navigation Bar)
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.LocationOn,
+                                            contentDescription = "Address",
+                                            tint = TealPrimary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = "📍 Address: ${fac.address}, ${fac.zone}",
+                                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.height(10.dp))
 
                                     // Bottom Row: Standardized Navigation + Dispatch Staff
                                     Row(
@@ -1024,68 +1053,123 @@ fun SupervisorDashboardScreen(
                             }
                         } else {
                             items(duties, key = { it.id }) { duty ->
+                                val dutyFac = facilities.firstOrNull { it.id == duty.facilityId }
+                                val statusColor = when (duty.status) {
+                                    DutyStatus.DISPATCHED -> DangerRed
+                                    DutyStatus.ACCEPTED -> ModerateYellow
+                                    DutyStatus.IN_PROGRESS -> TealPrimary
+                                    DutyStatus.COMPLETED -> CleanGreen
+                                    else -> DangerRed
+                                }
+
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(14.dp),
                                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                                 ) {
-                                    Column(modifier = Modifier.padding(12.dp)) {
+                                    Column(modifier = Modifier.padding(14.dp)) {
+                                        // Header: Status Pill on left + SLA Countdown Timer on right (Mirrored from Tab 1 Alert card)
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Text(
-                                                text = "${duty.facilityName} (${duty.cubicle})",
-                                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
-                                            )
                                             Box(
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(6.dp))
-                                                    .background(
-                                                        when (duty.status) {
-                                                            DutyStatus.DISPATCHED -> DangerRed.copy(alpha = 0.15f)
-                                                            DutyStatus.ACCEPTED -> ModerateYellow.copy(alpha = 0.15f)
-                                                            DutyStatus.IN_PROGRESS -> TealPrimary.copy(alpha = 0.15f)
-                                                            DutyStatus.COMPLETED -> CleanGreen.copy(alpha = 0.15f)
-                                                            else -> DangerRed.copy(alpha = 0.15f)
-                                                        }
-                                                    )
-                                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                                                    .background(statusColor.copy(alpha = 0.15f))
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp)
                                             ) {
                                                 Text(
-                                                    text = duty.status.name,
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = when (duty.status) {
-                                                        DutyStatus.DISPATCHED -> DangerRed
-                                                        DutyStatus.ACCEPTED -> ModerateYellow
-                                                        DutyStatus.IN_PROGRESS -> TealPrimary
-                                                        DutyStatus.COMPLETED -> CleanGreen
-                                                        else -> DangerRed
-                                                    }
+                                                    text = "Status: ${duty.status.name}",
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                                    color = statusColor
                                                 )
                                             }
+
+                                            if (duty.status == DutyStatus.DISPATCHED) {
+                                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Alarm,
+                                                        contentDescription = "Timer",
+                                                        tint = DangerRed,
+                                                        modifier = Modifier.size(16.dp)
+                                                    )
+                                                    Spacer(modifier = Modifier.width(4.dp))
+                                                    Text(
+                                                        text = "07:00 left",
+                                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                                        color = DangerRed
+                                                    )
+                                                }
+                                            }
                                         }
-                                        Spacer(modifier = Modifier.height(4.dp))
+
+                                        Spacer(modifier = Modifier.height(8.dp))
+
+                                        // Restroom Name & Cubicle
+                                        Text(
+                                            text = "${duty.facilityName} (${duty.cubicle})",
+                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+
+                                        Spacer(modifier = Modifier.height(6.dp))
+
+                                        // Address Banner in Words
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.LocationOn,
+                                                contentDescription = "Address",
+                                                tint = TealPrimary,
+                                                modifier = Modifier.size(15.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text(
+                                                text = "📍 Address: ${dutyFac?.address ?: "Ward Facility"}, ${dutyFac?.zone ?: "Central Ward"}",
+                                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+
+                                        Spacer(modifier = Modifier.height(8.dp))
+
+                                        // Staff Details & Priority
                                         Text(
                                             text = "Assigned to: ${duty.assignedStaffName} (${duty.assignedStaffPhone}) • Priority: ${duty.priority}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
+
                                         // Conditional UI: When status changes to Accepted (or later), completely remove/hide the "Reason" field
                                         if (duty.status == DutyStatus.DISPATCHED) {
-                                            Spacer(modifier = Modifier.height(2.dp))
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            val displayReason = duty.triggerReason
+                                                .replace("(SRS v2.0)", "")
+                                                .replace("SRS v2.0", "")
+                                                .replace("SRS V2.O", "")
+                                                .replace("SRS v2.O", "")
+                                                .replace("  ", " ")
+                                                .trim()
                                             Text(
-                                                text = "Reason: ${duty.triggerReason}",
+                                                text = "Reason: $displayReason",
                                                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                                 color = DangerRed
                                             )
                                         }
                                     }
                                 }
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(10.dp))
                             }
                         }
 

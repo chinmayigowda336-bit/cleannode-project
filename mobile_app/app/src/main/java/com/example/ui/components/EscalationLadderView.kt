@@ -243,8 +243,15 @@ private fun ToiletBlockAlertAccordion(
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
+                    val cleanCause = escalation.triggerCause
+                        .replace("(SRS v2.0)", "")
+                        .replace("SRS v2.0", "")
+                        .replace("SRS V2.O", "")
+                        .replace("SRS v2.O", "")
+                        .replace("  ", " ")
+                        .trim()
                     Text(
-                        text = "Trigger: ${if (escalation.triggerCause.isNotBlank()) escalation.triggerCause else "Routine Sanitation Spike"}",
+                        text = "Trigger: ${if (cleanCause.isNotBlank()) cleanCause else "Routine Sanitation Spike"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = DangerRed,
                         maxLines = 1

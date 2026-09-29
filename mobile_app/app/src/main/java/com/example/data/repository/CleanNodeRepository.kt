@@ -246,7 +246,7 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
                         assignedStaffPhone = facility.assignedStaffPhone,
                         assignedStaffName = facility.assignedStaffName,
                         status = DutyStatus.DISPATCHED,
-                        triggerReason = "Automated Dispatch (SRS v2.0): Sensor telemetry dropped to PCI ${facility.pciScore}/100 (Ammonia: ${facility.ammoniaPpm} ppm, Flush Flow: ${facility.flushFlowRate} L/min).",
+                        triggerReason = "Automated Dispatch: Sensor telemetry dropped to PCI ${facility.pciScore}/100 (Ammonia: ${facility.ammoniaPpm} ppm, Flush Flow: ${facility.flushFlowRate} L/min).",
                         dispatchTime = now,
                         acceptDeadlineTime = now + (10 * 60 * 1000L), // 10 minutes
                         cubicle = "All Cubicles",
