@@ -363,7 +363,7 @@ private fun ToiletBlockAlertAccordion(
                         Spacer(modifier = Modifier.height(6.dp))
 
                         val hasValidPhoto = !duty.proofPhotoUri.isNullOrBlank() && 
-                            (duty.proofPhotoUri.startsWith("http") || duty.proofPhotoUri.startsWith("content://") || duty.proofPhotoUri.startsWith("file://"))
+                            (duty.proofPhotoUri.startsWith("http") || duty.proofPhotoUri.startsWith("content://") || duty.proofPhotoUri.startsWith("file://") || duty.proofPhotoUri.startsWith("data:image"))
 
                         if (hasValidPhoto) {
                             Box(
@@ -373,8 +373,22 @@ private fun ToiletBlockAlertAccordion(
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(Color.Black.copy(alpha = 0.05f))
                             ) {
+                                val imageModel = remember(duty.proofPhotoUri) {
+                                    val uri = duty.proofPhotoUri
+                                    if (uri != null && uri.startsWith("data:image")) {
+                                        try {
+                                            val base64 = uri.substringAfter("base64,")
+                                            val bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+                                            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                        } catch (_: Exception) {
+                                            uri
+                                        }
+                                    } else {
+                                        uri
+                                    }
+                                }
                                 AsyncImage(
-                                    model = duty.proofPhotoUri,
+                                    model = imageModel,
                                     contentDescription = "Uploaded Inspection Proof",
                                     modifier = Modifier.fillMaxSize(),
                                     contentScale = ContentScale.Crop

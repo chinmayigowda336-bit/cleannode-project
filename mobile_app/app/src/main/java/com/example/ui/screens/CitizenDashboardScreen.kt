@@ -743,7 +743,7 @@ fun CitizenFeedbackDialog(
                             capturedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 85, stream)
                             stream.flush()
                             stream.close()
-                            photoUriStr = file.toURI().toString()
+                            photoUriStr = "file://${file.absolutePath}"
                         } catch (_: Exception) {}
                     }
                     onSubmit(rating, selectedCategory, comment, photoUriStr)

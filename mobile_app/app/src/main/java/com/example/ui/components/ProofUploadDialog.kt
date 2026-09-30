@@ -379,12 +379,21 @@ fun ProofUploadDialog(
                 onClick = {
                     val finalPhotoUri = if (capturedBitmap != null) {
                         try {
-                            val bytes = ByteArrayOutputStream()
-                            capturedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 75, bytes)
-                            val base64 = android.util.Base64.encodeToString(bytes.toByteArray(), android.util.Base64.NO_WRAP)
-                            "data:image/jpeg;base64,$base64"
+                            val cacheFile = java.io.File(context.cacheDir, "proof_captured_${System.currentTimeMillis()}.jpg")
+                            val fos = java.io.FileOutputStream(cacheFile)
+                            capturedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 85, fos)
+                            fos.flush()
+                            fos.close()
+                            "file://${cacheFile.absolutePath}"
                         } catch (_: Exception) {
-                            "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500"
+                            try {
+                                val bytes = ByteArrayOutputStream()
+                                capturedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 75, bytes)
+                                val base64 = android.util.Base64.encodeToString(bytes.toByteArray(), android.util.Base64.NO_WRAP)
+                                "data:image/jpeg;base64,$base64"
+                            } catch (_: Exception) {
+                                "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500"
+                            }
                         }
                     } else {
                         "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500"

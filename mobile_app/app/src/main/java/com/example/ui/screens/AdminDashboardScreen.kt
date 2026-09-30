@@ -559,8 +559,22 @@ fun AdminDashboardScreen(
                                                         .clip(RoundedCornerShape(8.dp))
                                                         .background(MaterialTheme.colorScheme.surfaceVariant)
                                                 ) {
+                                                    val imageModel = remember(report.photoUri) {
+                                                        val uri = report.photoUri
+                                                        if (uri != null && uri.startsWith("data:image")) {
+                                                            try {
+                                                                val base64 = uri.substringAfter("base64,")
+                                                                val bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+                                                                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                                            } catch (_: Exception) {
+                                                                uri
+                                                            }
+                                                        } else {
+                                                            uri
+                                                        }
+                                                    }
                                                     AsyncImage(
-                                                        model = report.photoUri,
+                                                        model = imageModel,
                                                         contentDescription = "Citizen Evidence",
                                                         modifier = Modifier.fillMaxSize(),
                                                         contentScale = ContentScale.Crop

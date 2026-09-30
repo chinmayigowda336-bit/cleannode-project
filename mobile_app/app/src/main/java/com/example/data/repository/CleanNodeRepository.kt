@@ -521,36 +521,51 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
         // Upload photo proof to Firebase Storage & sync to Firebase
         try {
             var dutyToSync = updatedDuty
-            if (photoUri.startsWith("file:")) {
-                val file = java.io.File(java.net.URI.create(photoUri))
-                if (file.exists()) {
-                    val bytes = file.readBytes()
-                    val uploadResult = com.example.firebase.FirebaseStorageHelper.uploadProofOfCleaningBytes(dutyId, bytes)
-                    if (uploadResult.isSuccess) {
-                        val downloadUrl = uploadResult.getOrNull()
-                        if (!downloadUrl.isNullOrBlank()) {
-                            dutyToSync = updatedDuty.copy(proofPhotoUri = downloadUrl)
-                            dao.updateDuty(dutyToSync)
-                        }
-                    }
-                }
-            } else if (photoUri.startsWith("content:")) {
-                val uri = Uri.parse(photoUri)
-                val uploadResult = com.example.firebase.FirebaseStorageHelper.uploadProofOfCleaning(dutyId, uri)
+            val bytes = resolvePhotoBytes(photoUri)
+            if (bytes != null && bytes.isNotEmpty()) {
+                val uploadResult = FirebaseStorageHelper.uploadProofOfCleaningBytes(dutyId, bytes)
                 if (uploadResult.isSuccess) {
-                    val downloadUrl = uploadResult.getOrNull()
-                    if (!downloadUrl.isNullOrBlank()) {
-                        dutyToSync = updatedDuty.copy(proofPhotoUri = downloadUrl)
+                    val finalUrl = uploadResult.getOrNull()
+                    if (!finalUrl.isNullOrBlank()) {
+                        dutyToSync = updatedDuty.copy(proofPhotoUri = finalUrl)
                         dao.updateDuty(dutyToSync)
                     }
                 }
+            } else if (photoUri.startsWith("http")) {
+                dutyToSync = updatedDuty.copy(proofPhotoUri = photoUri)
+                dao.updateDuty(dutyToSync)
             }
-            com.example.firebase.FirebaseSyncService.syncCleaningDuty(dutyToSync)
+            FirebaseSyncService.syncCleaningDuty(dutyToSync)
             if (facility != null) {
-                com.example.firebase.FirebaseSyncService.syncFacilityToCloud(facility)
+                FirebaseSyncService.syncFacilityToCloud(facility)
             }
-        } catch (_: Exception) {
-            // Offline fallback - safe to continue
+        } catch (e: Exception) {
+            android.util.Log.e("CleanNodeRepo", "Sync cleaning duty error: ${e.message}", e)
+        }
+    }
+
+    private fun resolvePhotoBytes(uriString: String?): ByteArray? {
+        if (uriString.isNullOrBlank()) return null
+        return try {
+            when {
+                uriString.startsWith("data:image") -> {
+                    val base64 = uriString.substringAfter("base64,")
+                    android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+                }
+                uriString.startsWith("file:") -> {
+                    val path = Uri.parse(uriString).path ?: uriString.removePrefix("file://").removePrefix("file:/").removePrefix("file:")
+                    val file = java.io.File(path)
+                    if (file.exists() && file.isFile) file.readBytes() else null
+                }
+                uriString.startsWith("/") -> {
+                    val file = java.io.File(uriString)
+                    if (file.exists() && file.isFile) file.readBytes() else null
+                }
+                else -> null
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("CleanNodeRepo", "Failed resolving bytes for $uriString: ${e.message}")
+            null
         }
     }
 
@@ -566,27 +581,18 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
         val reportId = "REP-" + UUID.randomUUID().toString().take(6).uppercase()
         var finalPhotoUrl = photoUri
 
-        // Upload photo to Firebase Storage if a local file/content URI was provided
-        if (photoUri != null && (photoUri.startsWith("file:") || photoUri.startsWith("content:"))) {
+        // Upload photo to Firebase Storage
+        if (!photoUri.isNullOrBlank()) {
             try {
-                if (photoUri.startsWith("file:")) {
-                    val file = java.io.File(java.net.URI.create(photoUri))
-                    if (file.exists()) {
-                        val bytes = file.readBytes()
-                        val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhotoBytes(reportId, bytes)
-                        if (uploadResult.isSuccess) {
-                            finalPhotoUrl = uploadResult.getOrNull() ?: finalPhotoUrl
-                        }
-                    }
-                } else {
-                    val uri = Uri.parse(photoUri)
-                    val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhoto(reportId, uri)
+                val bytes = resolvePhotoBytes(photoUri)
+                if (bytes != null && bytes.isNotEmpty()) {
+                    val uploadResult = FirebaseStorageHelper.uploadCitizenReportPhotoBytes(reportId, bytes)
                     if (uploadResult.isSuccess) {
                         finalPhotoUrl = uploadResult.getOrNull() ?: finalPhotoUrl
                     }
                 }
-            } catch (_: Exception) {
-                // Keep local photoUri as fallback
+            } catch (e: Exception) {
+                android.util.Log.w("CleanNodeRepo", "Citizen photo upload caught error: ${e.message}")
             }
         }
 
@@ -606,7 +612,9 @@ class CleanNodeRepository(private val dao: CleanNodeDao) {
         dao.insertReport(report)
         try {
             FirebaseSyncService.syncCitizenReport(report)
-        } catch (_: Exception) {}
+        } catch (e: Exception) {
+            android.util.Log.e("CleanNodeRepo", "Failed syncing citizen report: ${e.message}", e)
+        }
     }
 
     suspend fun updateReportStatus(reportId: String, status: String) {
