@@ -43,9 +43,9 @@ object GeminiSanitationService {
     private fun getGeminiApiKey(): String {
         return try {
             val field = BuildConfig::class.java.getField("GEMINI_API_KEY")
-            (field.get(null) as? String) ?: "AIzaSy_DEMO_GEMINI_KEY"
+            (field.get(null) as? String) ?: "DEMO_GEMINI_KEY"
         } catch (_: Exception) {
-            "AIzaSy_DEMO_GEMINI_KEY"
+            "DEMO_GEMINI_KEY"
         }
     }
 

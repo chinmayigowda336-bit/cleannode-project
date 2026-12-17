@@ -42,7 +42,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCL-5G4Dy0ElyS5D5PSdbW8mmFXZHWCQ48" />
+            android:value="${MAPS_API_KEY}" />
     </application>
 
 </manifest>
