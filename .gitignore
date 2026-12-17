@@ -61,5 +61,6 @@ build_*.js
 pes_logo_*
 .edge_tmp/
 
-# Separate Data Analyst SQL portfolio repository
+# Separate Data Analyst portfolio repositories
 sql_ecommerce_project/
+netflix_tableau_project/
