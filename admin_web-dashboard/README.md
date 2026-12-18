@@ -101,9 +101,7 @@ npm install
 npm start
 ```
 * Dashboard URL: [`http://127.0.0.1:3000`](http://127.0.0.1:3000)
-* **Default Admin Credentials:**
-  * **Email:** `admin@cleannode.com`
-  * **Password:** `admin123`
+* Sign in using an admin user configured in your Firebase Authentication project.
 
 ---
 

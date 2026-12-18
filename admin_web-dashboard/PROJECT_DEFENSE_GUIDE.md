@@ -239,6 +239,5 @@ Panel members frequently ask students to modify code on the spot to test if they
 | **AI/ML Gateway** | `admin_web-dashboard/cleannode-backend` | `..\backend\.venv\Scripts\Activate.ps1`<br>`python livesensordata.py` | MQTT `broker.hivemq.com:1883` |
 | **Admin Frontend**| `admin_web-dashboard/frontend` | `npm start` | `http://localhost:3000` |
 
-### **Login Credentials:**
-- **Admin Email:** `admin@cleannode.com`
-- **Password:** `admin123`
+### **Authentication:**
+- Sign in using a Firebase Authentication admin account configured in your local Firebase project (never store credentials in public docs).

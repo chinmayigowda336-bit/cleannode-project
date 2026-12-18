@@ -140,9 +140,7 @@ flowchart TD
    npm start
    ```
 5. Open your browser and navigate to [`http://127.0.0.1:3000`](http://127.0.0.1:3000).
-   * **Default Municipal Administrator Credentials:**
-     * **Email:** `admin@cleannode.com`
-     * **Password:** `admin123`
+   * Sign in using a Firebase Authentication admin account configured in your own project (ensure the user's custom role claim or admin email rule in `backend/auth.py` is set up in Firebase).
 
 ---
 
